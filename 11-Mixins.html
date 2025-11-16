@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">        
+    <title>Animasi </title>
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+  </head>
+  <body>
+    <a-scene inspector>
+        <a-assets>
+          <!-- geometry mixin -->
+          <a-mixin
+            id="kotak"
+            geometry="primitive: box;"
+          ></a-mixin>
+          
+          <!-- color mixins -->
+          <a-mixin
+            id="merah"
+            material="color: #a00"
+          ></a-mixin>
+          <a-mixin
+            id="hijau"
+            material="color: #0a0"
+          ></a-mixin>
+          <a-mixin
+            id="kuning"
+            material="color: #aa0"
+          ></a-mixin>
+          
+          <!-- animation mixins -->
+          <a-mixin
+            id="rotasi1"
+            animation__rotate="
+              property: rotation;
+              from: 0 0 0;
+              to: 0 360 360;
+              dur: 6000;
+              loop: true;
+              easing: linear;
+            "
+          ></a-mixin>
+          <a-mixin
+            id="rotasi2"
+            animation__rotate="
+              property: rotation;
+              from: 0 0 0;
+              to: 360 0 360;
+              dur: 6000;
+              loop: true;
+              easing: linear;
+            "
+          ></a-mixin>
+          <a-mixin
+            id="rotasi3"
+            animation__rotate="
+              property: rotation;
+              from: 0 0 0;
+              to: 360 360 0;
+              dur: 6000;
+              loop: true;
+              easing: linear;
+            "
+          ></a-mixin>
+          <a-mixin
+            id="kembang-kempis"
+            animation__scale="
+              property: scale;
+              from: 1 1 1;
+              to: 2 2 2;
+              dur: 6000;
+              loop: true;
+              dir: alternate;
+              easing: easeInOutSine;
+            "
+          ></a-mixin>
+          <a-mixin
+            id="naik-turun"
+            animation__translate="
+              property: position;
+              from: -3 3 -3;
+              to: -3 0.2 -3;
+              dur: 6000;
+              loop: true;
+              dir: alternate;
+              easing: linear;
+            "
+          ></a-mixin>
+        </a-assets>
+        
+        <!-- walls -->
+        <!-- wall 1 -->
+        <a-box 
+          id = "wall1"
+          position="0 1.5 -5.9"
+          height="5"
+          width="15" 
+          depth="0.2"
+          color="#444"
+        ></a-box>
+        <!-- wall 2 -->
+        <a-box 
+          id = "wall2"
+          position="0 -1 -1"
+          height="0.2"
+          width="15" 
+          depth="10"
+          color="#333"
+        ></a-box>
+        <!-- wall 3 -->
+        <a-box 
+          id = "wall3"
+          position="7.4 1.5 -1"
+          height="5"
+          width="0.2" 
+          depth="10"
+          color="#222"
+        ></a-box>
+  
+        
+        <!-- lights -->
+        <!-- ambient light -->
+        <a-light 
+          id = "ambientLight"
+          type="ambient" 
+          intensity="0.2"
+        ></a-light>
+        <!-- directional light -->
+        <a-light 
+          id = "directionalLight"
+          type="directional"
+          position="-5 1.5 -3" 
+          intensity="1.0"
+        ></a-light>
+        <!-- hemisphere light
+        <a-light 
+          id = "hemisphereLight"
+          type="hemisphere"
+          color="#87CEEB"
+          groundColor="#8B4513"
+          intensity="0.5"
+          position="0 4 0"
+        ></a-light> -->
+        <!-- spot light -->
+        <a-light 
+          id = "spotLight"
+          type="spot"
+          angle="45"
+          penumbra="0.3"
+          intensity="1.5"
+          position="3 3 -2"
+          target="#box1"
+        ></a-light>
+        <!-- point light -->
+        <a-light 
+          id = "pointLight"
+          type="point"
+          intensity="2.0"
+          distance="10"
+          decay="2"
+          position="-3 2 -4"
+          color="#FFD700"
+        ></a-light>
+  
+        
+  
+        <!-- boxes -->
+        <!-- red box -->
+        <a-entity 
+          id="box1"
+          mixin="kotak merah rotasi1 kembang-kempis"
+          position="3 1 -3"
+        ></a-entity>
+        <!-- green box -->
+        <a-entity 
+          id="box2" 
+          mixin="kotak hijau rotasi2 naik-turun"
+          position="-3 2.657419999599457 -3"
+        ></a-entity>
+        <!-- yellow box -->
+        <a-entity 
+          id="box3"
+          mixin="kotak kuning rotasi3"
+          position="0 1.5 -3"
+        ></a-entity>
+  
+        <a-entity camera="" position="0 1.6 3.37089" wasd-controls="" look-controls="" aframe-injected=""></a-entity>
+      </a-scene>
+  </body>
+
+  

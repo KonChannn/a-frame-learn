@@ -110,7 +110,28 @@
         "
       ></a-box>
       <!-- green box -->
-      <a-box id="box2" position="-3 2.657419999599457 -3" color="#0a0" animation__rotate="dur: 2000; easing: linear; from: 0 0 0; loop: true; property: rotation; to: 360 360 360" animation__translate="dir: alternate; dur: 2000; easing: linear; from: -3 3 -3; loop: true; property: position; to: -3 0.2 -3"></a-box>
+      <a-box 
+        id="box2" 
+        position="-3 2.657419999599457 -3" 
+        color="#0a0" 
+        animation__rotate="
+            property: rotation;
+            from: 0 0 0;
+            to: 360 360 360;
+            dur: 2000;
+            loop: true;
+            easing: linear;
+        "
+        animation__translate="
+            property: position;
+            from: -3 3 -3;
+            to: -3 0.2 -3;
+            dur: 2000;
+            loop: true;
+            dir: alternate;
+            easing: linear;
+        "
+        ></a-box>
       <!-- yellow box -->
       <a-box 
         id = "box3"
@@ -124,7 +145,7 @@
             loop: true;
             easing: linear;
         "
-      ></a-box>
+        ></a-box>
     </a-scene>
   </body>
 
