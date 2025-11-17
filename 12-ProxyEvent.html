@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">        
+        <title>Proxy Event</title>
+        <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+        <script src="https://unpkg.com/aframe-proxy-event-component/dist/aframe-proxy-event-component.min.js"></script>
+        <script src="https://unpkg.com/aframe-look-at-component@0.8.x/dist/aframe-look-at-component.min.js"></script>
+      </head>
+      <body>
+        <a-scene>
+            <a-camera id="cam" position="0 1.6 3.2074">
+                <a-cursor raycaster=""></a-cursor>
+            </a-camera>
+            <a-entity
+                look-at="#cam"
+                geometry="primitive: triangle"
+                text="
+                    align: center;
+                    baseline: top;
+                    value: ATAS; 
+                    wrapCount: 15; 
+                "
+                position="-2 3 -3"
+                material="color: blue"
+                proxy-event="
+                    event: click;  
+                    as: atas;
+                    to: #box
+                "
+            ></a-entity>
+            <a-entity
+                look-at="#cam"
+                geometry="primitive: plane"
+                text="
+                    align: center;
+                    value: AWAL; 
+                    wrapCount: 15; 
+                "
+                position="-2 1.5 -3"
+                material="color: blue"
+                proxy-event="
+                    event: click;  
+                    as: awal;
+                    to: #box
+                "
+            ></a-entity>
+            <a-entity
+                look-at="#cam"
+                text="
+                    align: center;
+                    baseline: bottom;
+                    value: BAWAH; 
+                    wrapCount: 15; 
+                "
+                position="-2 0 -3"
+            >
+                <a-entity
+                    geometry="primitive: triangle"
+                    material="color: blue"
+                    rotation="0 0 180"
+                    proxy-event="
+                        event: click;  
+                        as: bawah;
+                        to: #box
+                    "
+                ></a-entity>
+            </a-entity>
+            <a-box
+                id="box"
+                color="#aa0"
+                position="0 1.5 -3"
+                animation__keatas="
+                    property: position; 
+                    to: 0 2.5 -3; 
+                    startEvents: atas;
+                "
+                animation__kebawah="
+                    property: position; 
+                    to: 0 0.5 -3; 
+                    startEvents: bawah;
+                "
+                animation__keawal="
+                    property: position; 
+                    to: 0 1.5 -3; 
+                    startEvents: awal;
+                "
+            ></a-box>
+    
+        </a-scene>
+      </body>
+    </html>
