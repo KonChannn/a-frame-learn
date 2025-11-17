@@ -1,0 +1,72 @@
+<DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8" />
+            <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">        
+            <title>Scripting1</title>
+            <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+            <script>
+                delete AFRAME.components["grabbable"];
+                </script>
+            <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.5.x/dist/aframe-extras.min.js"></script></script>
+            <script src="https://unpkg.com/super-hands@^3.0.6/dist/super-hands.min.js"></script>
+        </head>
+        <body>
+            <script>
+                AFRAME.registerComponent('steve', {
+                schema: {
+                    parameter1: {
+                        type: 'string',
+                        default: 'Who am I? '
+                    },
+                    parameter2: {
+                        type: 'string',
+                        default: 'I am Steve'
+                    },
+                },
+                tick: function() {
+                    this.el.getObject3D('mesh').rotation.z += 0.01;
+                },
+                init: function() {
+                    console.log(this.data.parameter1 + " " + this.data.parameter2);
+                    console.log(this.data);
+                    console.log(this.el);
+                    let data = this.data;
+                    let el = this.el;
+    
+                    el.addEventListener('click', function(ev) {
+                        let objectScale = ev.srcElement.getAttribute('scale');
+                        // objek membesar
+                        ev.srcElement.setAttribute('scale', 
+                            1.2*objectScale.x + ' ' + 
+                            1.2*objectScale.y + ' ' + 
+                            1.2*objectScale.z
+                        );
+    
+                        console.log("before: " + data.parameter1);
+                        ev.srcElement.setAttribute('steve', 'parameter1: I am Human');
+                        console.log("after: " + data.parameter1);
+                    });
+                }
+                });
+            </script>
+            <a-scene>
+            <a-camera><a-cursor></a-cursor></a-camera>
+            <a-box
+                steve 
+                id = "box1"
+                scale="0.5 0.5 0.5"
+                material="color: red"
+                position="-0.75 1.5 -1"
+            ></a-box>
+            <a-box
+                steve = "parameter1: skibidi; parameter2: sigma;"
+                id = "box2"
+                scale="0.5 0.5 0.5"
+                material="color: green"
+                position="0.75 1.5 -1"
+            ></a-box>
+            </a-scene>
+        </body>
+    </html>
